@@ -6,7 +6,7 @@ A Russian interactive report for Task 1 of the supplied AI Product Builder assig
 
 Task 1 is implemented and verified locally. The report includes all three monthly observations, both funnel cohorts, a staffing calculator, keyboard controls and an expandable management recommendation. It uses self-hosted Manrope, neutral surfaces, blue data accents, Phosphor icons and a Base UI accordion. Month controls are grouped with contact/application counts; first-contact speed is shown separately. The copy is concise and factual; section headings, numeric results and supporting assumptions use distinct visual levels.
 
-The user subsequently requested publication in the public repository [bashkyrenok-ops/NovaSkill_test](https://github.com/bashkyrenok-ops/NovaSkill_test). GitHub Pages publication is prepared and pending the first approved repository commits and Pages configuration. The target public address is https://bashkyrenok-ops.github.io/NovaSkill_test/; it is not yet verified live. No Google Sheet submission has been created.
+The website is published at [NovaSkill](https://bashkyrenok-ops.github.io/NovaSkill_test/) and opens without authentication. Source code is in [bashkyrenok-ops/NovaSkill_test](https://github.com/bashkyrenok-ops/NovaSkill_test). GitHub Pages deployment and all 14 browser tests against the live public URL passed. No Google Sheet submission has been created.
 
 ## Run and verify
 
@@ -58,13 +58,13 @@ Pilot an internal team with priority coverage from 18:30 to 22:30, keeping contr
 
 ## Submission status
 
-Task 1's working local page and source are ready for review. GitHub Pages publication is pending verification; an external Google Sheet and recruiter delivery are not completed. The assignment's elapsed-work-time field has not been measured reliably and must not be fabricated. The AI tool used for this implementation is OpenAI Codex. The project makes no external AI API calls.
+Task 1's working local page and source are ready for review. The public GitHub Pages URL and source repository are ready to share. An external Google Sheet and recruiter delivery are not completed. The assignment's elapsed-work-time field has not been measured reliably and must not be fabricated. The AI tool used for this implementation is OpenAI Codex. The project makes no external AI API calls.
 
 ## GitHub Pages deployment
 
 The deployment workflow is `.github/workflows/deploy.yml`. It verifies formatting, calculation tests and desktop/mobile browser behavior before building and uploading the Pages artifact. Deployment runs on a push to main or manual workflow dispatch. Actions are pinned to reviewed official commit SHAs. Only the deploy job receives Pages write and OIDC permissions. No personal access token or custom secret is required.
 
-The repository must have Settings → Pages → Source set to GitHub Actions. The deployment target is the repository's existing `github-pages` environment. Do not change visibility, add a paid plan or alter account-wide permissions.
+The repository has Settings → Pages → Source set to GitHub Actions. The deployment target is the repository's existing `github-pages` environment. Do not change visibility, add a paid plan or alter account-wide permissions.
 
 Build and preview the exact repository path locally:
 
@@ -81,4 +81,4 @@ Run the existing browser suite against that local artifact or a published URL by
 SITE_URL=http://127.0.0.1:4174/NovaSkill_test/ npm run test:e2e
 ```
 
-SITE_URL skips the development-server fixture and must end with a slash. Tests navigate relative to that path so a project subdirectory is preserved. The live public URL must be checked without authentication before reporting publication as complete.
+SITE_URL skips the development-server fixture and must end with a slash. Tests navigate relative to that path so a project subdirectory is preserved. The live public URL was checked without authentication: HTTP 200, rendered report, and all 14 desktop/mobile scenarios passed. The verified runtime source commit is `130ce01`; [the successful deployment run](https://github.com/bashkyrenok-ops/NovaSkill_test/actions/runs/51136306367) records hosted build and deployment evidence. Subsequent documentation-only commits do not change the published application.

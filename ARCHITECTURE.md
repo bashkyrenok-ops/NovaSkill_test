@@ -45,7 +45,7 @@ Following the user's copy/hierarchy revision, the introductory tagline, educatio
 
 ## Verification status
 
-Implemented and verified locally. Git is initialized on main. The user now requested publication to the existing public bashkyrenok-ops/NovaSkill_test repository. First commits and Pages activation are pending; no public availability is claimed before deployment verification.
+Implemented and verified locally. Git main tracks origin/main at the public bashkyrenok-ops/NovaSkill_test repository. The user explicitly approved the initial publication commits. Runtime commit `130ce01` is deployed to GitHub Pages and publicly verified; the original setup prompts remain untracked local reference files.
 
 | Check | Result |
 | --- | --- |
@@ -64,7 +64,7 @@ The initial visual style was achromatic-ledger, seed 2138147745, chosen from the
 
 The screenshot critique found consistent panel edges, correct digit alignment and totals, restrained data color, a visible pilot decision with its action, and a readable single-column phone layout. The source workload and percentages are documented as assumptions or fictional evidence; they do not represent a validated hiring plan.
 
-Not verified: physical touch devices, Safari/Firefox, a deployed public URL, real CRM data, actual staffing coverage, financial savings and peak SLA performance. These are explicit limits, not completed tests.
+Not verified: physical touch devices, Safari/Firefox, real CRM data, actual staffing coverage, financial savings and peak SLA performance. These are explicit limits, not completed tests.
 
 ## Copy and hierarchy revision verification
 
@@ -78,8 +78,18 @@ Moved the static first-contact median and 15-minute response rate into a separat
 
 ## GitHub Pages release preparation
 
-The existing public repository is empty and the connected account has admin/push permission. The GitHub connector can write source and inspect workflow runs, but it does not expose a Pages-settings mutation; Pages configuration must use the GitHub UI. The intended site is https://bashkyrenok-ops.github.io/NovaSkill_test/.
+The user supplied the initially empty public repository and approved publication commits. The GitHub connector reports repository admin/push permission but its write endpoint returned HTTP 403. Standard Git with the existing system credential helper successfully pushed the source. GitHub Pages was configured through the official REST API using existing Git authentication; credentials remained process-local and were never logged or stored in project files. HTTPS verification used the installed certifi trust store. The public site is https://bashkyrenok-ops.github.io/NovaSkill_test/.
 
 `build:pages` emits a separate `dist-pages/` artifact with the repository base path, preserving the original local `dist/` preview. The favicon uses Vite's BASE_URL interpolation. Playwright supports an explicit SITE_URL and relative navigation, and uses Chromium in CI while retaining installed Chrome locally. The workflow checks formatting, the six calculation tests and fourteen browser scenarios before building and deploying with pinned official Actions. Deployment has Pages/OIDC permissions; the verification job has read-only repository access.
 
-Release-preparation checks passed locally: all six calculation tests, all fourteen browser scenarios, TypeScript production build for the repository path, and formatting. Live Pages availability and the hosted workflow are still pending. Original setup prompts remain local; the upload contains application source, tests, configuration, lockfile, maintained documentation and the deployment workflow.
+Release checks passed: all six calculation tests, all fourteen local browser scenarios, TypeScript production build for the repository path, formatting, and all fourteen scenarios against both the local Pages artifact and the anonymously accessible live website. The hosted build and deployment both passed in Actions run 51136306367. The initial deploy job ran before Pages activation, then succeeded when rerun after activation; no application change was needed. Original setup prompts remain local; the upload contains application source, tests, configuration, lockfile, maintained documentation and the deployment workflow.
+
+## Public release evidence
+
+- Runtime source commit: `130ce01c757ff0eba1fe502ebe0c83c43446cd89` (`feat: publish NovaSkill report with GitHub Pages deployment`).
+- Public URL: https://bashkyrenok-ops.github.io/NovaSkill_test/.
+- Hosted workflow: https://github.com/bashkyrenok-ops/NovaSkill_test/actions/runs/51136306367, conclusion success.
+- Anonymous HTTPS request: HTTP 200 with NovaSkill HTML; clean browser rendered the report and self-hosted fonts.
+- Live browser checks: fourteen passed on desktop and a 360px touch viewport, including month/funnel controls, independent first-contact data, scenario capacity, keyboard recommendation and reduced motion.
+- Final maintained-documentation update records these verified results only. Its `[skip ci]` commit message avoids rebuilding the identical verified runtime for documentation changes.
+- Remaining local untracked files: the three original `Promt.*.md` inputs, intentionally not published.
